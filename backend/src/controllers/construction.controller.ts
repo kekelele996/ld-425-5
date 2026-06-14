@@ -13,6 +13,11 @@ export class ConstructionController {
     return ok(await this.service.findAll());
   }
 
+  @Get(':id/changes')
+  async getChanges(@Param('id') id: string) {
+    return ok(await this.service.getChangeHistory(id));
+  }
+
   @Post(':id/inspect')
   async inspect(
     @Param('id') id: string,
@@ -20,5 +25,15 @@ export class ConstructionController {
     @Req() req: Request
   ) {
     return ok(await this.service.inspect(id, body.acceptanceStatus, body.acceptanceNote, body.photos, req.user?.id ?? 'demo-contractor'));
+  }
+
+  @Post(':id/update-dates')
+  async updateDates(
+    @Param('id') id: string,
+    @Body() body: { plannedStartDate: string; plannedEndDate: string; changeReason: string },
+    @Req() req: Request
+  ) {
+    const user = req.user ?? { id: 'demo-manager', name: '演示项目经理', role: 'ProjectManager' as const };
+    return ok(await this.service.updatePlannedDates(id, body.plannedStartDate, body.plannedEndDate, body.changeReason, user));
   }
 }

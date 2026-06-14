@@ -15,3 +15,16 @@ export interface ConstructionNode {
   acceptancePhotoUrls: string[];
   acceptanceNote: string;
 }
+
+export interface ConstructionNodeChange {
+  id: string;
+  nodeId: string;
+  oldPlannedStartDate: string;
+  oldPlannedEndDate: string;
+  newPlannedStartDate: string;
+  newPlannedEndDate: string;
+  changeReason: string;
+  operatorId: string;
+  operatorName: string;
+  createdAt: string;
+}

@@ -12,6 +12,7 @@ import { DesignPhase } from './models/designPhase.entity';
 import { MaterialItem } from './models/materialItem.entity';
 import { BudgetItem } from './models/budgetItem.entity';
 import { ConstructionNode } from './models/constructionNode.entity';
+import { ConstructionNodeChange } from './models/constructionNodeChange.entity';
 import { AuditLog } from './models/auditLog.entity';
 import { ProjectService } from './services/project.service';
 import { DesignService } from './services/design.service';
@@ -26,7 +27,7 @@ import { auditLogMiddleware } from './middlewares/auditLog.middleware';
 @Module({
   imports: [
     TypeOrmModule.forRoot(databaseConfig),
-    TypeOrmModule.forFeature([RenovationProject, DesignPhase, MaterialItem, BudgetItem, ConstructionNode, AuditLog])
+    TypeOrmModule.forFeature([RenovationProject, DesignPhase, MaterialItem, BudgetItem, ConstructionNode, ConstructionNodeChange, AuditLog])
   ],
   controllers: [HealthController, ProjectController, DesignController, MaterialController, BudgetController, ConstructionController],
   providers: [ProjectService, DesignService, MaterialService, BudgetService, ConstructionService, AuditLogService, SeedService]
